@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 270" role="img">
+<title>ChurnIQ synthetic test results and calibration curve</title>
+<rect width="1024" height="270" rx="18" fill="#112c2c"/>
+<g font-family="Arial, sans-serif" fill="#f4fffb">
+<g transform="translate(40 34)" stroke-width="5.3" stroke-linecap="round" fill="none" stroke="#65e6bc">
+<path d="M32 8.9a16 16 0 1 0 0 22.2 M26 14.6a8 8 0 1 0 0 10.8 M22 20h14"/></g>
+<text x="91" y="66" font-size="35" letter-spacing="-1.4" font-weight="bold">Churn<tspan fill="#87edc8">IQ</tspan></text>
+<text x="43" y="106" font-size="20">30-day subscription churn prediction</text>
+<path d="M43 132h420" stroke="#34514e"/>
+<g fill="#87edc8" font-size="33" font-weight="bold">
+<text x="43" y="181">0.864</text><text x="188" y="181">0.113</text>
+<text x="314" y="181">3.49×</text></g>
+<g font-size="15" fill="#cde0dc"><text x="43" y="205">ROC-AUC</text>
+<text x="188" y="205">Brier score</text><text x="314" y="205">Top decile lift</text>
+<text x="43" y="243">2,000 held-out synthetic accounts</text></g>
+<g font-size="14" fill="#d3e9e4">
+<text x="570" y="29">Observed churn</text><text x="555" y="50" text-anchor="end">100%</text>
+<text x="555" y="133" text-anchor="end">50%</text><text x="555" y="215" text-anchor="end">0%</text>
+<text x="570" y="235" text-anchor="middle">0%</text><text x="765" y="235" text-anchor="middle">50%</text>
+<text x="960" y="235" text-anchor="middle">100%</text>
+<text x="765" y="255" text-anchor="middle">Predicted risk</text></g>
+<g stroke="#30504b" fill="none"><path d="M570 211.0 h390 M570.0 44v167"/><path d="M570 169.25 h390 M667.5 44v167"/><path d="M570 127.5 h390 M765.0 44v167"/><path d="M570 85.75 h390 M862.5 44v167"/><path d="M570 44.0 h390 M960.0 44v167"/></g>
+<path d="M570 211L960 44" stroke="#b3cdc7" stroke-width="1.7" stroke-dasharray="6 5"/>
+<polyline fill="none" stroke="#58deb4" stroke-width="3.5" points="588.5,199.5 627.5,186.6 665.1,176.0 701.5,140.7 743.0,131.8 781.2,118.2 820.3,112.2 865.4,84.8 900.5,69.2 939.7,51.3"/><circle cx="588.5" cy="199.5" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>1001 accounts</title></circle><circle cx="627.5" cy="186.6" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>260 accounts</title></circle><circle cx="665.1" cy="176.0" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>191 accounts</title></circle><circle cx="701.5" cy="140.7" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>76 accounts</title></circle><circle cx="743.0" cy="131.8" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>78 accounts</title></circle><circle cx="781.2" cy="118.2" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>72 accounts</title></circle><circle cx="820.3" cy="112.2" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>49 accounts</title></circle><circle cx="865.4" cy="84.8" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>86 accounts</title></circle><circle cx="900.5" cy="69.2" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>73 accounts</title></circle><circle cx="939.7" cy="51.3" r="4" fill="#112c2c" stroke="#87edc8" stroke-width="2.5"><title>114 accounts</title></circle>
+</g></svg>
