@@ -1,0 +1,7 @@
+*
+!churniq/
+!churniq/*.py
+!requirements.txt
+!web/
+!web/**
+**/__pycache__
