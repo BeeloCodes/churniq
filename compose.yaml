@@ -1,0 +1,18 @@
+services:
+  dashboard:
+    build: .
+    command: ["python", "-m", "uvicorn", "churniq.hosted:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - accounts:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+volumes:
+  accounts:
