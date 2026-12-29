@@ -7,7 +7,7 @@ Start with [the example CSV](../examples/customers.csv). Use comma delimiters, o
 | Column | Definition | Valid range |
 | --- | --- | --- |
 | `customer_id` | Unique pseudonymous ID | 1–64 ASCII characters, starting with a letter or digit. Spaces, dots, underscores and hyphens also permitted after the first character |
-| `monthly_revenue` | Recurring USD, normalized to a month | 0–10,000,000 |
+| `monthly_revenue` | Recurring amount in the selected currency, normalized to a month | 0–10,000,000 |
 | `tenure_months` | Completed months as a customer | 0–1,200 |
 | `inactive_days` | Days since the last activity, 0 means today | 0–3,650 |
 | `active_days_30d` | Distinct active days in the last 30 days, including today | 0–30 |
@@ -40,8 +40,14 @@ CHURNIQ_MODEL=private/model.json python -m uvicorn churniq.api:app --host 127.0.
 
 Check that `/health` returns `"data": "custom"`. Custom mode serves only the API and API docs. This keeps private models out of the static dashboard, which always uses synthetic weights. To restore the demo server, unset the variable in a new shell and restart.
 
+## Pilot workflow
+
+Choose a currency at import. This changes how amounts are displayed and exported. It does not convert values. A gym can treat activity as check-ins, use 0 for monthly plans and record only failed billing attempts, never card details. Missing observations should not be entered as zero. Each row describes one account that was active on the snapshot date.
+
+Choose **Workspace** to compare estimates against a historical file. The [sample history](../web/history-example.csv) adds `snapshot_date` (YYYY-MM-DD) and `churn_30d` (1 for cancellation within 30 days and 0 for retained). The table requires unique customer IDs, at least 30 days of elapsed time and both outcomes. Verify completeness of follow-up yourself. The historical check does not refit the model or alter current accounts.
+
+The comparison uses the cohort's observed rate as a retrospective constant baseline for Brier score. It handles ties in ranking scores and estimates tied outcomes at the top-decile boundary in proportion to their frequency. A good result on one file is insufficient to establish performance on future customers.
+
 ## Serving and checkout
 
-Everything in `web/` is visible to its visitors, including the synthetic model. Serve only this folder for a static deployment. Keep the unauthenticated FastAPI service bound to loopback unless you add authentication, authorization, request limits and appropriate data-handling controls.
-
-`web/config.mjs` has an empty `checkoutUrl`. This keeps Buy Pro in preview mode. An HTTPS hosted checkout URL enables an outbound purchase link. The shown $19 monthly price is illustrative. Before enabling purchases, match the offered price, arrange fulfillment, implement verified payment events and subscription access on a backend, and test with your provider's sandbox. Never commit secrets. The planner in this version is freely accessible to demo users.
+The static dashboard and offline file are demonstrations. Paid account features run only through the separate [hosted service](hosted.md). See the runbook for email, deployment, subscription access and Paddle configuration.

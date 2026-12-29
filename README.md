@@ -8,7 +8,19 @@
 
 The bundled model learns from **15,000 synthetic subscription records**. All figures describe the simulation. A real deployment needs labeled customer history, a fresh time-based evaluation and monitoring.
 
-## Try it in a minute
+## Try the monthly membership pilot
+
+A gym owner can start with observed failed payments and 14 days of inactivity, check an individual score, export a follow-up list and compare model estimates with historical cancellations. Run the following from the repository root with Python 3.12. No package installation is needed for this version.
+
+```sh
+python scripts/offline.py ChurnIQ-Pilot.html
+```
+
+Open the resulting HTML file in a browser. This self-contained demo uses 240 fictional gym members and monthly fees in EGP. Select **36 had a failed payment**, then **M-0021**. Choose **Workspace → Run gym example** for a separate 300-account outcome check. The page can also load pseudonymous CSVs without uploading them. Refreshing discards in-tab changes.
+
+The optional [hosted edition](docs/hosted.md) adds email sign-in, account-scoped monthly summaries, Paddle checkout and signed subscription updates. It requires a separate HTTPS deployment. All payments are off by default.
+
+## Try the static dashboard
 
 With Python 3.12 installed, open a terminal in the repository root.
 
@@ -92,7 +104,7 @@ Follow the [data and deployment guide](docs/usage.md) for field definitions and 
 
 ```sh
 python -m unittest discover -s tests -v
-node --test tests/engine.test.mjs
+node --test tests/*.test.mjs
 docker build -t churniq .
 docker run --rm -p 127.0.0.1:8000:8000 churniq
 ```
@@ -101,6 +113,6 @@ The test suite retrains the model, checks that labels mature before each split, 
 
 ## Scope
 
-The dashboard is a working portfolio demo. The API has no login or access controls. Keep it local until you provide those protections. The Pro planner is a product preview with an optional hosted checkout link. Billing, subscription enforcement and account management are outside this version.
+The original scoring API is for loopback use. The dedicated hosted service excludes that API. The offline and static editions preview reports without accepting money. Tests use simulated mail and billing events. Seller onboarding, policy review, real provider tests and evidence from a real pilot are still necessary before launch.
 
 The bundled [DM Sans](web/assets/OFL.txt) font and [Lucide](web/assets/lucide-LICENSE.txt) icons retain their respective licenses.
