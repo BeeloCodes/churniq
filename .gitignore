@@ -12,3 +12,8 @@ artifacts/
 *.log
 *.pem
 node_modules/
+!web/history-example.csv
+
+*.sqlite*
+*.db
+!web/gym-example.csv
